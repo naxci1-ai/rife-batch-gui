@@ -1,0 +1,13 @@
+FFmpeg bundled with Rife Batch
+==============================
+
+This installer bundles a build of FFmpeg (https://ffmpeg.org) to provide
+NVENC hardware video encoding. FFmpeg is licensed under the
+GNU General Public License version 3 (GPLv3).
+
+The corresponding source code is available from the official FFmpeg
+project at: https://ffmpeg.org/download.html
+
+This notice is provided in accordance with the GPLv3 license of FFmpeg.
+Rife Batch itself is distributed under the MIT license and is not
+affiliated with the FFmpeg project.

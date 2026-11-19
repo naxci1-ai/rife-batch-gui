@@ -1,0 +1,140 @@
+# RIFE Batch (v1.1 — by naxci1)
+
+Batch **AI frame interpolation** (15–240 fps output) for Windows, powered by
+[FrameGUI](https://github.com/DaGooseYT/FrameGUI)'s VapourSynth + **RIFE v4.6**
+engine, with NVIDIA NVENC hardware encoding. Installed with a standard Windows
+installer into `C:\Program Files\Rife Batch`.
+
+![screenshot](docs/screenshot.png)
+
+## Features
+
+- **Folder batch or single file** — pick a folder, pick one video, or just
+  **drag & drop** a file/folder onto the window
+- **RIFE v4.6 interpolation** (same engine and settings as FrameGUI:
+  Lanczos resize, scene-change detection threshold 0.13)
+- **GPU encoding** — H.264 or H.265 via NVENC, quality fixed at **CQ 17**
+  (H.265 produces smaller files with the hvc1 tag for Apple compatibility)
+- **Defaults on launch** — 30 fps and **H.265 (GPU)** are pre-selected
+- **Auto RIFE tuning** — 2K+ sources automatically use UHD mode + 8 GPU
+  threads (measured **+34 %** throughput on RTX 5070 Ti at 2560×1440);
+  smaller sources use 4 threads
+- **Never renders blind** — resolution and frame count are read from
+  VapourSynth before rendering; if they can't be read the file is skipped
+  instead of producing garbage
+- **Safe writes** — every file is encoded to a short temp path, validated
+  (frame count, audio) and only then moved to the output folder
+- **Resume** — already-rendered files are skipped automatically; files with
+  broken/short outputs are detected and re-rendered; failed files can be
+  retried by pressing Start again
+- **Pause / Resume** (suspends the running processes) and **Stop**
+- **Live stats** — total / done / remaining, average speed (fps),
+  ETA and estimated finish clock time
+- **Two time-based progress bars** — overall and current file, driven by the
+  encoder's own `time=` progress (always accurate, no guesswork)
+- **Live log** with scrollbar; scroll position is kept while new lines arrive
+- **`batch_list.txt`** written into the output folder — `DONE` / `TO PROCESS`
+  / `FAILED` sections, updated after every file
+- **FFmpeg included** — the installer bundles a NVENC-enabled `ffmpeg.exe`,
+  no separate download needed
+- **Portable paths** — FrameGUI location is auto-detected for any Windows
+  username and can be changed in the UI
+
+## Requirements
+
+- Windows 10/11
+- **NVIDIA GPU** with NVENC (H.264/HEVC) — e.g. RTX series
+- **[FrameGUI](https://github.com/DaGooseYT/FrameGUI) must be installed on
+  the system** — it provides `vspipe.exe`, the RIFE v4.6 models and the
+  VapourSynth plugins that do the actual interpolation. The app
+  auto-detects FrameGUI in its standard install locations (`%LOCALAPPDATA%
+  \Programs\FrameGUI`, `C:\Program Files\FrameGUI`, etc.) and the path can
+  be changed in the app's UI if needed.
+- FFmpeg: **bundled with the installer** — nothing to install.
+
+> Without FrameGUI the app cannot render — install it first from
+> [github.com/DaGooseYT/FrameGUI](https://github.com/DaGooseYT/FrameGUI).
+
+## Download & Install
+
+1. Download `RifeBatch_Setup_v1.1.exe` from the
+   [Releases](https://github.com/naxci1-new/rife-batch-gui/releases) page.
+2. (Optional) verify integrity — SHA-256:
+   ```
+   69d93db1912d2ac8cec869b25d97af1c8f5f473b53da4492ccbcb29a02e58f52
+   ```
+3. Run the installer. Windows SmartScreen may show a warning for unsigned
+   installers — click **More info → Run anyway**.
+4. Follow the wizard: it installs to `C:\Program Files\Rife Batch`,
+   creates a Start-menu shortcut and an optional desktop icon.
+5. Uninstall anytime from Windows Settings → Apps (everything is removed
+   cleanly, including the bundled FFmpeg).
+
+## Usage
+
+1. Start the app from the Start menu ("Rife Batch") or the desktop icon.
+2. **FrameGUI row** — the detected FrameGUI path is shown; change it with
+   Browse if FrameGUI is somewhere else.
+3. **Source** — pick a folder (batch) or a single video file, or drag & drop
+   it onto the window.
+4. **Output** — leave empty to use `<source>\30fps`, or choose a folder.
+5. **Settings**
+   - *Output FPS* — 15–240 (integer standard rates, default **30**)
+   - *Video codec* — H.264 (GPU) or H.265 (GPU), default **H.265 (GPU)**
+6. Press **Start**.
+   - **Pause** suspends the running encode; **Stop** cancels the current
+     file (finished files are kept).
+   - If anything fails, press **Start** again — finished files are skipped,
+     broken ones are re-rendered.
+
+Every output is named `<source name>-<fps>.mp4`.
+
+### batch_list.txt
+
+Written into the output folder at batch start and updated after every file:
+
+```
+RIFE Batch v1.1 (by naxci1) — 2026-09-22 19:17:17
+Source  : F:\video\...\Rhea edildi
+Output  : F:\video\...\30fps
+Settings: 30 fps | H.265 (GPU) (CQ 17)
+
+=== DONE (66) ===
+...
+=== TO PROCESS (37) ===
+...
+=== FAILED (2) ===
+...
+```
+
+## How it works
+
+```
+source.mp4 → vspipe (VapourSynth: LWLibavSource → Lanczos RGBS → SCDetect
+             0.13 → RIFE v4.6 ×fps, scene-aware) → raw frames →
+             ffmpeg NVENC (CQ 17, audio stream-copied) → validate → move
+```
+
+- Per-file resolution and frame count are read with `vspipe -i` before
+  rendering — the render never runs with a guessed geometry.
+- Output frame count is verified after encoding; short/failed files are
+  deleted and marked for retry.
+- Scene-change detection stops RIFE from interpolating across cuts
+  (same as FrameGUI).
+
+## Measured performance (RTX 5070 Ti)
+
+| Source | Speed |
+|---|---|
+| 2556×1924 (2.5K) | ~30–34 fps output |
+| 2560×1440 (2K, UHD mode + 8 threads) | ~41 fps output |
+
+## License
+
+- **RIFE Batch** is distributed under the **MIT license**.
+- The bundled **FFmpeg** is licensed under **GPLv3** — see
+  [installer/FFMPEG-NOTICE.txt](installer/FFMPEG-NOTICE.txt).
+- **FrameGUI** is a separate application by DaGoose — install and use it
+  under its own license.
+- RIFE v4.6 is executed through FrameGUI's engine; this tool is not
+  affiliated with the RIFE or FrameGUI authors.
