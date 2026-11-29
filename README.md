@@ -1,4 +1,4 @@
-# RIFE Batch (v1.1 — by naxci1)
+# RIFE Batch (v1.2 — by naxci1)
 
 Batch **AI frame interpolation** (15–240 fps output) for Windows, powered by
 [FrameGUI](https://github.com/DaGooseYT/FrameGUI)'s VapourSynth + **RIFE v4.6**
@@ -9,6 +9,13 @@ installer into `C:\Program Files\Rife Batch`.
 
 ## Features
 
+- **Folder Manager — unlimited batch folders** — queue as many folders as you
+  want, reorder them, remove them, and Start: they are processed one by one in
+  the listed order. The queue persists between launches. Drag & drop adds a
+  folder straight to the queue.
+- **Automatic output naming** — no output field to fill: every folder gets a
+  `<fps>fps_done` subfolder next to it (e.g. `30fps_done`) and all rendered
+  files go there
 - **Folder batch or single file** — pick a folder, pick one video, or just
   **drag & drop** a file/folder onto the window
 - **RIFE v4.6 interpolation** (same engine and settings as FrameGUI:
@@ -57,11 +64,11 @@ installer into `C:\Program Files\Rife Batch`.
 
 ## Download & Install
 
-1. Download `RifeBatch_Setup_v1.1.exe` from the
+1. Download `RifeBatch_Setup_v1.2.exe` from the
    [Releases](https://github.com/naxci1-new/rife-batch-gui/releases) page.
 2. (Optional) verify integrity — SHA-256:
    ```
-   69d93db1912d2ac8cec869b25d97af1c8f5f473b53da4492ccbcb29a02e58f52
+   14d7118d0debe67a37b9f9fe2220bf74fe879662229a8e5f82487f6803a2e598
    ```
 3. Run the installer. Windows SmartScreen may show a warning for unsigned
    installers — click **More info → Run anyway**.
@@ -75,28 +82,34 @@ installer into `C:\Program Files\Rife Batch`.
 1. Start the app from the Start menu ("Rife Batch") or the desktop icon.
 2. **FrameGUI row** — the detected FrameGUI path is shown; change it with
    Browse if FrameGUI is somewhere else.
-3. **Source** — pick a folder (batch) or a single video file, or drag & drop
-   it onto the window.
-4. **Output** — leave empty to use `<source>\30fps`, or choose a folder.
-5. **Settings**
+3. **Folders — Folder Manager…** — add every folder you want to render
+   (Add button, or just drag & drop folders onto the main window). In the
+   manager you can **Add / Remove / Clear**, and reorder with **Up / Down**;
+   Start processes the folders **in the listed order**, top to bottom. The
+   queue is remembered between launches. For a one-off run you can instead
+   just pick a **Source** folder or a single video file (or drop a file).
+4. **Settings**
    - *Output FPS* — 15–240 (integer standard rates, default **30**)
    - *Video codec* — H.264 (GPU) or H.265 (GPU), default **H.265 (GPU)**
-6. Press **Start**.
+5. Press **Start**.
+   - Every queued folder automatically gets a **`<fps>fps_done`** subfolder
+     (e.g. `30fps_done` for 30 fps) and all outputs are placed there.
    - **Pause** suspends the running encode; **Stop** cancels the current
      file (finished files are kept).
    - If anything fails, press **Start** again — finished files are skipped,
      broken ones are re-rendered.
 
-Every output is named `<source name>-<fps>.mp4`.
+Every output is named `<source name>-<fps>.mp4` inside its folder's
+`<fps>fps_done` subfolder.
 
 ### batch_list.txt
 
 Written into the output folder at batch start and updated after every file:
 
 ```
-RIFE Batch v1.1 (by naxci1) — 2026-09-22 19:17:17
+RIFE Batch v1.2 (by naxci1) — 2026-09-22 19:17:17
 Source  : F:\video\...\Rhea edildi
-Output  : F:\video\...\30fps
+Output  : F:\video\...\30fps_done
 Settings: 30 fps | H.265 (GPU) (CQ 17)
 
 === DONE (66) ===
