@@ -1,4 +1,4 @@
-# RIFE Batch (v1.2 — by naxci1)
+# RIFE Batch (v1.3 — by naxci1)
 
 Batch **AI frame interpolation** (15–240 fps output) for Windows, powered by
 [FrameGUI](https://github.com/DaGooseYT/FrameGUI)'s VapourSynth + **RIFE v4.6**
@@ -11,8 +11,12 @@ installer into `C:\Program Files\Rife Batch`.
 
 - **Folder Manager — unlimited batch folders** — queue as many folders as you
   want, reorder them, remove them, and Start: they are processed one by one in
-  the listed order. The queue persists between launches. Drag & drop adds a
-  folder straight to the queue.
+  the listed order. Each folder disappears from the queue as soon as its batch
+  finishes, so a new Start only renders what is left. The queue persists
+  between launches. Drag & drop adds a folder straight to the queue (works in
+  the manager window too).
+- **Finish alarm** — toggle the 🔔 **Audio: ON** button next to Folder
+  Manager: when the whole queue has finished, a sound alarm plays.
 - **Automatic output naming** — no output field to fill: every folder gets a
   `<fps>fps_done` subfolder next to it (e.g. `30fps_done`) and all rendered
   files go there
@@ -64,11 +68,11 @@ installer into `C:\Program Files\Rife Batch`.
 
 ## Download & Install
 
-1. Download `RifeBatch_Setup_v1.2.exe` from the
+1. Download `RifeBatch_Setup_v1.3.exe` from the
    [Releases](https://github.com/naxci1-new/rife-batch-gui/releases) page.
 2. (Optional) verify integrity — SHA-256:
    ```
-   14d7118d0debe67a37b9f9fe2220bf74fe879662229a8e5f82487f6803a2e598
+   483a483b101934c131034130e958f55c6c963fb030df0c8e9a3d73fe4e99687d
    ```
 3. Run the installer. Windows SmartScreen may show a warning for unsigned
    installers — click **More info → Run anyway**.
