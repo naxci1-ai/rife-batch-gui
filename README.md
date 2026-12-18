@@ -1,4 +1,4 @@
-# RIFE Batch (v1.3 — by naxci1)
+# RIFE Batch (v1.4 — by naxci1)
 
 Batch **AI frame interpolation** (15–240 fps output) for Windows, powered by
 [FrameGUI](https://github.com/DaGooseYT/FrameGUI)'s VapourSynth + **RIFE v4.6**
@@ -24,9 +24,13 @@ installer into `C:\Program Files\Rife Batch`.
   **drag & drop** a file/folder onto the window
 - **RIFE v4.6 interpolation** (same engine and settings as FrameGUI:
   Lanczos resize, scene-change detection threshold 0.13)
-- **GPU encoding** — H.264 or H.265 via NVENC, quality fixed at **CQ 17**
-  (H.265 produces smaller files with the hvc1 tag for Apple compatibility)
-- **Defaults on launch** — 30 fps and **H.265 (GPU)** are pre-selected
+- **GPU encoding** — H.264, H.265 or **AV1** via NVENC, quality fixed at
+  **CQ 15**. AV1 (RTX 40 and newer) gives the smallest files with the best
+  quality-per-bit, with Spatial-AQ and full-resolution multipass enabled;
+  H.265 produces smaller files with the hvc1 tag for Apple compatibility;
+  H.264 is the maximum-compatibility fallback.
+- **Defaults on launch** — 30 fps and **H.265 (GPU)** are pre-selected;
+  AV1 (GPU) can be selected for RTX 40+ cards
 - **Auto RIFE tuning** — 2K+ sources automatically use UHD mode + 8 GPU
   threads (measured **+34 %** throughput on RTX 5070 Ti at 2560×1440);
   smaller sources use 4 threads
@@ -68,11 +72,11 @@ installer into `C:\Program Files\Rife Batch`.
 
 ## Download & Install
 
-1. Download `RifeBatch_Setup_v1.3.exe` from the
-   [Releases](https://github.com/naxci1-new/rife-batch-gui/releases) page.
+1. Download `RifeBatch_Setup_v1.4.exe` from the
+   [Releases](https://github.com/naxci1-ai/rife-batch-gui/releases) page.
 2. (Optional) verify integrity — SHA-256:
    ```
-   483a483b101934c131034130e958f55c6c963fb030df0c8e9a3d73fe4e99687d
+   b5b6e5cb853ee1afcd6dc7aa095c9d6217cf2179414e1120a0538b04b2491497
    ```
 3. Run the installer. Windows SmartScreen may show a warning for unsigned
    installers — click **More info → Run anyway**.
@@ -94,7 +98,8 @@ installer into `C:\Program Files\Rife Batch`.
    just pick a **Source** folder or a single video file (or drop a file).
 4. **Settings**
    - *Output FPS* — 15–240 (integer standard rates, default **30**)
-   - *Video codec* — H.264 (GPU) or H.265 (GPU), default **H.265 (GPU)**
+   - *Video codec* — H.264 (GPU), H.265 (GPU) or AV1 (GPU), default
+     **H.265 (GPU)**
 5. Press **Start**.
    - Every queued folder automatically gets a **`<fps>fps_done`** subfolder
      (e.g. `30fps_done` for 30 fps) and all outputs are placed there.
@@ -114,7 +119,7 @@ Written into the output folder at batch start and updated after every file:
 RIFE Batch v1.2 (by naxci1) — 2026-09-22 19:17:17
 Source  : F:\video\...\Rhea edildi
 Output  : F:\video\...\30fps_done
-Settings: 30 fps | H.265 (GPU) (CQ 17)
+Settings: 30 fps | H.265 (GPU) (CQ 15)
 
 === DONE (66) ===
 ...
@@ -129,7 +134,7 @@ Settings: 30 fps | H.265 (GPU) (CQ 17)
 ```
 source.mp4 → vspipe (VapourSynth: LWLibavSource → Lanczos RGBS → SCDetect
              0.13 → RIFE v4.6 ×fps, scene-aware) → raw frames →
-             ffmpeg NVENC (CQ 17, audio stream-copied) → validate → move
+             ffmpeg NVENC (CQ 15, audio stream-copied) → validate → move
 ```
 
 - Per-file resolution and frame count are read with `vspipe -i` before
